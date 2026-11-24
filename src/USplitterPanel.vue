@@ -129,24 +129,24 @@ const onKeydown = (event: KeyboardEvent): void => {
 
 .u-splitter__divider {
   position: absolute;
-  z-index: 1;
+  z-index: var(--uilo-z-base);
   touch-action: none;
   user-select: none;
 }
 
 .u-splitter__divider.is-horizontal {
   top: 0;
-  right: -3px;
-  width: 6px;
+  right: calc(var(--uilo-space-2) / -2);
+  width: var(--uilo-space-2);
   height: 100%;
   cursor: col-resize;
 }
 
 .u-splitter__divider.is-vertical {
-  bottom: -3px;
+  bottom: calc(var(--uilo-space-2) / -2);
   left: 0;
   width: 100%;
-  height: 6px;
+  height: var(--uilo-space-2);
   cursor: row-resize;
 }
 
