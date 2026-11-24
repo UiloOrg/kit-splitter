@@ -1,6 +1,8 @@
 # USplitter 分割面板
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-splitter/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、键盘调整与嵌套。
 
@@ -93,12 +95,12 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 #### 属性
 
-| 属性    | 类型     | 默认值  | 说明                         |
-| ------- | -------- | ------- | ---------------------------- |
-| `size?` | `number  | string` | `''`                         | 初始尺寸：数字按像素，字符串按 CSS 长度；未设置时平分剩余空间。 |
-| `min?`  | `number` | `0`     | 最小像素尺寸。               |
-| `max?`  | `number` | `0`     | 最大像素尺寸；0 表示不限制。 |
-| `tag?`  | `string` | `'div'` | 根元素标签。                 |
+| 属性    | 类型               | 默认值  | 说明                                                            |
+| ------- | ------------------ | ------- | --------------------------------------------------------------- |
+| `size?` | `number \| string` | `''`    | 初始尺寸：数字按像素，字符串按 CSS 长度；未设置时平分剩余空间。 |
+| `min?`  | `number`           | `0`     | 最小像素尺寸。                                                  |
+| `max?`  | `number`           | `0`     | 最大像素尺寸；0 表示不限制。                                    |
+| `tag?`  | `string`           | `'div'` | 根元素标签。                                                    |
 
 #### 事件
 

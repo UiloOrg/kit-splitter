@@ -1,6 +1,8 @@
 # USplitter Splitter
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-splitter/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Resizable split layout: horizontal or vertical panes with initial size, min/max limits, keyboard adjustment and nesting.
 
@@ -93,12 +95,12 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 #### Props
 
-| Prop    | Type     | Default | Description                                |
-| ------- | -------- | ------- | ------------------------------------------ |
-| `size?` | `number  | string` | `''`                                       | Initial size: number as pixels, string as any CSS length. |
-| `min?`  | `number` | `0`     | Minimum size in pixels.                    |
-| `max?`  | `number` | `0`     | Maximum size in pixels; 0 means unlimited. |
-| `tag?`  | `string` | `'div'` | Root element tag.                          |
+| Prop    | Type               | Default | Description                                               |
+| ------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size?` | `number \| string` | `''`    | Initial size: number as pixels, string as any CSS length. |
+| `min?`  | `number`           | `0`     | Minimum size in pixels.                                   |
+| `max?`  | `number`           | `0`     | Maximum size in pixels; 0 means unlimited.                |
+| `tag?`  | `string`           | `'div'` | Root element tag.                                         |
 
 #### Events
 
