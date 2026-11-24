@@ -1,0 +1,123 @@
+# USplitter 分割面板
+
+> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、键盘调整与嵌套。
+
+- 分类：布局
+- 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-splitter
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
+</script>
+
+<template>
+  <div class="split-demo">
+    <USplitter label="调整分栏宽度">
+      <USplitterPanel :size="160" :min="120">
+        <div class="pane">左侧</div>
+      </USplitterPanel>
+      <USplitterPanel :min="160">
+        <div class="pane pane--alt">右侧</div>
+      </USplitterPanel>
+    </USplitter>
+  </div>
+</template>
+
+<style scoped>
+.split-demo {
+  display: flex;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.pane {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.pane--alt {
+  background: var(--uilo-color-bg-canvas);
+}
+</style>
+```
+
+## 示例
+
+- `BasicDemo.vue`：左右分栏
+- `VerticalDemo.vue`：上下分栏
+- `NestedDemo.vue`：嵌套分栏
+
+## API
+
+### USplitter
+
+#### 属性
+
+| 属性         | 类型                | 默认值         | 说明                                                   |
+| ------------ | ------------------- | -------------- | ------------------------------------------------------ |
+| `direction?` | `SplitterDirection` | `'horizontal'` | 分割方向；horizontal 为左右分栏，vertical 为上下分栏。 |
+| `label?`     | `string`            | `''`           | 分割条的可访问名称。                                   |
+| `tag?`       | `string`            | `'div'`        | 根元素标签。                                           |
+
+#### 事件
+
+| 事件     | 参数                               | 说明                                                         |
+| -------- | ---------------------------------- | ------------------------------------------------------------ |
+| `resize` | `[index: number, sizes: number[]]` | 拖拽或键盘调整后触发，参数为分割条索引与各面板当前像素尺寸。 |
+
+#### 插槽
+
+| 插槽      | 参数 | 说明       |
+| --------- | ---- | ---------- |
+| `default` | —    | 分割面板。 |
+
+### USplitterPanel
+
+#### 属性
+
+| 属性    | 类型     | 默认值  | 说明                         |
+| ------- | -------- | ------- | ---------------------------- |
+| `size?` | `number  | string` | `''`                         | 初始尺寸：数字按像素，字符串按 CSS 长度；未设置时平分剩余空间。 |
+| `min?`  | `number` | `0`     | 最小像素尺寸。               |
+| `max?`  | `number` | `0`     | 最大像素尺寸；0 表示不限制。 |
+| `tag?`  | `string` | `'div'` | 根元素标签。                 |
+
+#### 事件
+
+| 事件     | 参数                               | 说明                                                         |
+| -------- | ---------------------------------- | ------------------------------------------------------------ |
+| `resize` | `[index: number, sizes: number[]]` | 拖拽或键盘调整后触发，参数为分割条索引与各面板当前像素尺寸。 |
+
+#### 插槽
+
+| 插槽      | 参数 | 说明       |
+| --------- | ---- | ---------- |
+| `default` | —    | 分割面板。 |
+
+### 类型定义
+
+#### `SplitterDirection`
+
+分割方向。
+
+```ts
+'horizontal' | 'vertical';
+```

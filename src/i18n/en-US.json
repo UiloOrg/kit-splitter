@@ -1,0 +1,15 @@
+{
+  "meta.title": "Splitter",
+  "meta.description": "Resizable split layout: horizontal or vertical panes with initial size, min/max limits, keyboard adjustment and nesting.",
+  "props.direction": "Split direction.",
+  "props.label": "Accessible name of the divider.",
+  "props.tag": "Root element tag.",
+  "props.size": "Initial size: number as pixels, string as any CSS length.",
+  "props.min": "Minimum size in pixels.",
+  "props.max": "Maximum size in pixels; 0 means unlimited.",
+  "events.resize": "Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes.",
+  "slots.default": "Splitter panels.",
+  "examples.BasicDemo": "Horizontal split",
+  "examples.VerticalDemo": "Vertical split",
+  "examples.NestedDemo": "Nested splitters"
+}
