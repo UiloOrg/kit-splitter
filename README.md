@@ -1,22 +1,22 @@
-# USplitter 分割面板
+# USplitter Splitter
 
-简体中文 | [English](https://github.com/UiloOrg/kit-splitter/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-splitter/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、键盘调整与嵌套。
+Resizable split layout: horizontal or vertical panes with initial size, min/max limits, keyboard adjustment and nesting.
 
-- 分类：布局
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
+- Category：Layout
+- Since：0.1.0
+- Repository：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-splitter
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -25,12 +25,12 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 <template>
   <div class="split-demo">
-    <USplitter label="调整分栏宽度">
+    <USplitter label="Resize panes">
       <USplitterPanel :size="160" :min="120">
-        <div class="pane">左侧</div>
+        <div class="pane">Left</div>
       </USplitterPanel>
       <USplitterPanel :min="160">
-        <div class="pane pane--alt">右侧</div>
+        <div class="pane pane--alt">Right</div>
       </USplitterPanel>
     </USplitter>
   </div>
@@ -61,60 +61,60 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：左右分栏
-- `VerticalDemo.vue`：上下分栏
-- `NestedDemo.vue`：嵌套分栏
+- `BasicDemo.en-US.vue`: Horizontal split
+- `VerticalDemo.en-US.vue`: Vertical split
+- `NestedDemo.en-US.vue`: Nested splitters
 
 ## API
 
 ### USplitter
 
-#### 属性
+#### Props
 
-| 属性         | 类型                | 默认值         | 说明                                                   |
-| ------------ | ------------------- | -------------- | ------------------------------------------------------ |
-| `direction?` | `SplitterDirection` | `'horizontal'` | 分割方向；horizontal 为左右分栏，vertical 为上下分栏。 |
-| `label?`     | `string`            | `''`           | 分割条的可访问名称。                                   |
-| `tag?`       | `string`            | `'div'`        | 根元素标签。                                           |
+| Prop         | Type                | Default        | Description                     |
+| ------------ | ------------------- | -------------- | ------------------------------- |
+| `direction?` | `SplitterDirection` | `'horizontal'` | Split direction.                |
+| `label?`     | `string`            | `''`           | Accessible name of the divider. |
+| `tag?`       | `string`            | `'div'`        | Root element tag.               |
 
-#### 事件
+#### Events
 
-| 事件     | 参数                               | 说明                                                         |
-| -------- | ---------------------------------- | ------------------------------------------------------------ |
-| `resize` | `[index: number, sizes: number[]]` | 拖拽或键盘调整后触发，参数为分割条索引与各面板当前像素尺寸。 |
+| Event    | Payload                            | Description                                                                                   |
+| -------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| `resize` | `[index: number, sizes: number[]]` | Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes. |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明       |
-| --------- | ---- | ---------- |
-| `default` | —    | 分割面板。 |
+| Slot      | Payload | Description      |
+| --------- | ------- | ---------------- |
+| `default` | —       | Splitter panels. |
 
 ### USplitterPanel
 
-#### 属性
+#### Props
 
-| 属性    | 类型               | 默认值  | 说明                                                            |
-| ------- | ------------------ | ------- | --------------------------------------------------------------- |
-| `size?` | `number \| string` | `''`    | 初始尺寸：数字按像素，字符串按 CSS 长度；未设置时平分剩余空间。 |
-| `min?`  | `number`           | `0`     | 最小像素尺寸。                                                  |
-| `max?`  | `number`           | `0`     | 最大像素尺寸；0 表示不限制。                                    |
-| `tag?`  | `string`           | `'div'` | 根元素标签。                                                    |
+| Prop    | Type               | Default | Description                                               |
+| ------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size?` | `number \| string` | `''`    | Initial size: number as pixels, string as any CSS length. |
+| `min?`  | `number`           | `0`     | Minimum size in pixels.                                   |
+| `max?`  | `number`           | `0`     | Maximum size in pixels; 0 means unlimited.                |
+| `tag?`  | `string`           | `'div'` | Root element tag.                                         |
 
-#### 事件
+#### Events
 
-| 事件     | 参数                               | 说明                                                         |
-| -------- | ---------------------------------- | ------------------------------------------------------------ |
-| `resize` | `[index: number, sizes: number[]]` | 拖拽或键盘调整后触发，参数为分割条索引与各面板当前像素尺寸。 |
+| Event    | Payload                            | Description                                                                                   |
+| -------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| `resize` | `[index: number, sizes: number[]]` | Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes. |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明       |
-| --------- | ---- | ---------- |
-| `default` | —    | 分割面板。 |
+| Slot      | Payload | Description      |
+| --------- | ------- | ---------------- |
+| `default` | —       | Splitter panels. |
 
-### 类型定义
+### Type definitions
 
 #### `SplitterDirection`
 
