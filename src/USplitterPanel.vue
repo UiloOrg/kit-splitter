@@ -1,9 +1,35 @@
+<script lang="ts">
+/** 分割面板属性。 */
+export interface USplitterPanelProps {
+  /**
+   * 初始尺寸：数字按像素，字符串按 CSS 长度；未设置时平分剩余空间。
+   * @default ''
+   */
+  size?: number | string;
+  /**
+   * 最小像素尺寸。
+   * @default 0
+   */
+  min?: number;
+  /**
+   * 最大像素尺寸；0 表示不限制。
+   * @default 0
+   */
+  max?: number;
+  /**
+   * 根元素标签。
+   * @default 'div'
+   */
+  tag?: string;
+}
+</script>
+
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
 
 import { SPLITTER_CONTEXT, type SplitterPanelState } from './splitter-context';
 
-import type { Slots, USplitterPanelProps } from './USplitter.vue';
+import type { Slots } from './USplitter.vue';
 
 const props = withDefaults(defineProps<USplitterPanelProps>(), {
   size: '',

@@ -21,30 +21,6 @@ export interface USplitterProps {
   tag?: string;
 }
 
-/** 分割面板属性。 */
-export interface USplitterPanelProps {
-  /**
-   * 初始尺寸：数字按像素，字符串按 CSS 长度；未设置时平分剩余空间。
-   * @default ''
-   */
-  size?: number | string;
-  /**
-   * 最小像素尺寸。
-   * @default 0
-   */
-  min?: number;
-  /**
-   * 最大像素尺寸；0 表示不限制。
-   * @default 0
-   */
-  max?: number;
-  /**
-   * 根元素标签。
-   * @default 'div'
-   */
-  tag?: string;
-}
-
 /** 分割容器事件。 */
 export interface Emits {
   /** 拖拽或键盘调整后触发，参数为分割条索引与各面板当前像素尺寸。 */

@@ -69,9 +69,7 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 ## API
 
-### USplitter
-
-#### Props
+### Props
 
 | Prop         | Type                | Default        | Description                     |
 | ------------ | ------------------- | -------------- | ------------------------------- |
@@ -79,36 +77,13 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 | `label?`     | `string`            | `''`           | Accessible name of the divider. |
 | `tag?`       | `string`            | `'div'`        | Root element tag.               |
 
-#### Events
+### Events
 
 | Event    | Payload                            | Description                                                                                   |
 | -------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
 | `resize` | `[index: number, sizes: number[]]` | Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes. |
 
-#### Slots
-
-| Slot      | Payload | Description      |
-| --------- | ------- | ---------------- |
-| `default` | —       | Splitter panels. |
-
-### USplitterPanel
-
-#### Props
-
-| Prop    | Type               | Default | Description                                               |
-| ------- | ------------------ | ------- | --------------------------------------------------------- |
-| `size?` | `number \| string` | `''`    | Initial size: number as pixels, string as any CSS length. |
-| `min?`  | `number`           | `0`     | Minimum size in pixels.                                   |
-| `max?`  | `number`           | `0`     | Maximum size in pixels; 0 means unlimited.                |
-| `tag?`  | `string`           | `'div'` | Root element tag.                                         |
-
-#### Events
-
-| Event    | Payload                            | Description                                                                                   |
-| -------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
-| `resize` | `[index: number, sizes: number[]]` | Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes. |
-
-#### Slots
+### Slots
 
 | Slot      | Payload | Description      |
 | --------- | ------- | ---------------- |
