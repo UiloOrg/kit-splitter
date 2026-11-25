@@ -3,7 +3,7 @@ import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
 
 import { SPLITTER_CONTEXT, type SplitterPanelState } from './splitter-context';
 
-import type { Slots, USplitterPanelProps } from './splitter.types';
+import type { Slots, USplitterPanelProps } from './USplitter.vue';
 
 const props = withDefaults(defineProps<USplitterPanelProps>(), {
   size: '',

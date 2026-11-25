@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-splitter",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue 可拖拽分割面板",
   "type": "module",
   "main": "./dist/index.js",
@@ -20,7 +20,9 @@
       "BasicDemo",
       "VerticalDemo",
       "NestedDemo"
-    ]
+    ],
+    "name": "USplitter",
+    "since": "0.1.0"
   },
   "scripts": {
     "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",

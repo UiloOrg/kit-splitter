@@ -1,4 +1,4 @@
-import type { SplitterDirection } from './splitter.types';
+import type { SplitterDirection } from './USplitter.vue';
 import type { ComputedRef, InjectionKey, Ref } from 'vue';
 
 export interface SplitterPanelState {

@@ -5,4 +5,4 @@ export type {
   Slots as SplitterSlots,
   USplitterPanelProps,
   USplitterProps,
-} from './splitter.types';
+} from './USplitter.vue';

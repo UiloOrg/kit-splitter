@@ -1,4 +1,6 @@
 {
+  "meta.title": "分割面板",
+  "meta.description": "可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、键盘调整与嵌套。",
   "examples.BasicDemo": "左右分栏",
   "examples.VerticalDemo": "上下分栏",
   "examples.NestedDemo": "嵌套分栏"
