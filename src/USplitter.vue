@@ -1,5 +1,8 @@
 <script lang="ts">
-/** 分割方向。 */
+/**
+ * 分割方向。
+ * @en Split direction.
+ */
 export type SplitterDirection = 'horizontal' | 'vertical';
 
 /** 分割容器属性。 */

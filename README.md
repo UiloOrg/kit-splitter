@@ -9,6 +9,7 @@ Resizable split layout: horizontal or vertical panes with initial size, min/max 
 - Category：Layout
 - Since：0.1.0
 - Repository：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
+- Documentation：[uilo.dev/components/splitter](https://uilo.dev/components/splitter)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-splitter
 ```
 
 ## Usage
+
+```ts
+import { USplitter } from '@uilo/kit-splitter';
+```
+
+## Examples
+
+### Horizontal split
 
 ```vue
 <script setup lang="ts">
@@ -61,15 +70,112 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 </style>
 ```
 
-## Examples
+### Vertical split
 
-- `BasicDemo.en-US.vue`: Horizontal split
-- `VerticalDemo.en-US.vue`: Vertical split
-- `NestedDemo.en-US.vue`: Nested splitters
+```vue
+<script setup lang="ts">
+import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
+</script>
+
+<template>
+  <div class="split-demo">
+    <USplitter direction="vertical" label="Resize rows">
+      <USplitterPanel :size="96" :min="64">
+        <div class="pane">Top</div>
+      </USplitterPanel>
+      <USplitterPanel :min="120">
+        <div class="pane pane--alt">Bottom</div>
+      </USplitterPanel>
+    </USplitter>
+  </div>
+</template>
+
+<style scoped>
+.split-demo {
+  display: flex;
+  height: 260px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.pane {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.pane--alt {
+  background: var(--uilo-color-bg-canvas);
+}
+</style>
+```
+
+### Nested splitters
+
+```vue
+<script setup lang="ts">
+import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
+</script>
+
+<template>
+  <div class="split-demo">
+    <USplitter direction="vertical" label="Resize rows">
+      <USplitterPanel :size="88" :min="64">
+        <div class="pane">Top</div>
+      </USplitterPanel>
+      <USplitterPanel :min="120">
+        <USplitter class="nested" style="height: 100%">
+          <USplitterPanel :size="180" :min="120">
+            <div class="pane pane--alt">Bottom left</div>
+          </USplitterPanel>
+          <USplitterPanel :min="120">
+            <div class="pane">Bottom right</div>
+          </USplitterPanel>
+        </USplitter>
+      </USplitterPanel>
+    </USplitter>
+  </div>
+</template>
+
+<style scoped>
+.split-demo {
+  display: flex;
+  height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.nested {
+  height: 100%;
+}
+
+.pane {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.pane--alt {
+  background: var(--uilo-color-bg-canvas);
+}
+</style>
+```
 
 ## API
 
-### Props
+### USplitter
+
+#### Props
 
 | Prop         | Type                | Default        | Description                     |
 | ------------ | ------------------- | -------------- | ------------------------------- |
@@ -77,13 +183,36 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 | `label?`     | `string`            | `''`           | Accessible name of the divider. |
 | `tag?`       | `string`            | `'div'`        | Root element tag.               |
 
-### Events
+#### Events
 
 | Event    | Payload                            | Description                                                                                   |
 | -------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
 | `resize` | `[index: number, sizes: number[]]` | Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes. |
 
-### Slots
+#### Slots
+
+| Slot      | Payload | Description      |
+| --------- | ------- | ---------------- |
+| `default` | —       | Splitter panels. |
+
+### USplitterPanel
+
+#### Props
+
+| Prop    | Type               | Default | Description                                               |
+| ------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size?` | `number \| string` | `''`    | Initial size: number as pixels, string as any CSS length. |
+| `min?`  | `number`           | `0`     | Minimum size in pixels.                                   |
+| `max?`  | `number`           | `0`     | Maximum size in pixels; 0 means unlimited.                |
+| `tag?`  | `string`           | `'div'` | Root element tag.                                         |
+
+#### Events
+
+| Event    | Payload                            | Description                                                                                   |
+| -------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| `resize` | `[index: number, sizes: number[]]` | Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes. |
+
+#### Slots
 
 | Slot      | Payload | Description      |
 | --------- | ------- | ---------------- |
@@ -93,7 +222,7 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 #### `SplitterDirection`
 
-分割方向。
+Split direction.
 
 ```ts
 'horizontal' | 'vertical';
