@@ -92,4 +92,21 @@ describe('USplitter', () => {
     );
     wrapper.unmount();
   });
+
+  it('相邻面板不可调整时禁用分割条', async () => {
+    const wrapper = mount(USplitter, {
+      props: { label: '固定分栏' },
+      attachTo: document.body,
+      slots: {
+        default: () => [panel({ size: 200 }, 'A'), panel({ min: 100, resizable: false }, 'B')],
+      },
+    });
+    await nextTick();
+    const divider = wrapper.find('.u-splitter__divider');
+    expect(divider.attributes('aria-disabled')).toBe('true');
+    expect(divider.attributes('tabindex')).toBe('-1');
+    await divider.trigger('keydown', { key: 'ArrowRight' });
+    expect(wrapper.emitted('resize')).toBeUndefined();
+    wrapper.unmount();
+  });
 });

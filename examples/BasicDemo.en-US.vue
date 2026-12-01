@@ -11,6 +11,9 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
       <USplitterPanel :min="160">
         <div class="pane pane--alt">Right</div>
       </USplitterPanel>
+      <USplitterPanel :size="120" :min="80" :resizable="false">
+        <div class="pane pane--fixed">Fixed</div>
+      </USplitterPanel>
     </USplitter>
   </div>
 </template>
@@ -36,5 +39,9 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 .pane--alt {
   background: var(--uilo-color-bg-canvas);
+}
+
+.pane--fixed {
+  background: var(--uilo-color-bg-muted);
 }
 </style>

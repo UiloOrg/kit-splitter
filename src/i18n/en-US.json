@@ -7,6 +7,7 @@
   "props.size": "Initial size: number as pixels, string as any CSS length.",
   "props.min": "Minimum size in pixels.",
   "props.max": "Maximum size in pixels; 0 means unlimited.",
+  "props.resizable": "Whether this panel's divider can resize panes.",
   "events.resize": "Emitted after dragging or keyboard adjustment, with the divider index and current pane sizes.",
   "slots.default": "Splitter panels.",
   "examples.BasicDemo": "Horizontal split",

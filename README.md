@@ -41,6 +41,9 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
       <USplitterPanel :min="160">
         <div class="pane pane--alt">Right</div>
       </USplitterPanel>
+      <USplitterPanel :size="120" :min="80" :resizable="false">
+        <div class="pane pane--fixed">Fixed</div>
+      </USplitterPanel>
     </USplitter>
   </div>
 </template>
@@ -66,6 +69,10 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 .pane--alt {
   background: var(--uilo-color-bg-canvas);
+}
+
+.pane--fixed {
+  background: var(--uilo-color-bg-muted);
 }
 </style>
 ```
@@ -199,12 +206,13 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 
 #### Props
 
-| Prop    | Type               | Default | Description                                               |
-| ------- | ------------------ | ------- | --------------------------------------------------------- |
-| `size?` | `number \| string` | `''`    | Initial size: number as pixels, string as any CSS length. |
-| `min?`  | `number`           | `0`     | Minimum size in pixels.                                   |
-| `max?`  | `number`           | `0`     | Maximum size in pixels; 0 means unlimited.                |
-| `tag?`  | `string`           | `'div'` | Root element tag.                                         |
+| Prop         | Type               | Default | Description                                               |
+| ------------ | ------------------ | ------- | --------------------------------------------------------- |
+| `size?`      | `number \| string` | `''`    | Initial size: number as pixels, string as any CSS length. |
+| `min?`       | `number`           | `0`     | Minimum size in pixels.                                   |
+| `max?`       | `number`           | `0`     | Maximum size in pixels; 0 means unlimited.                |
+| `resizable?` | `boolean`          | `true`  | Whether this panel's divider can resize panes.            |
+| `tag?`       | `string`           | `'div'` | Root element tag.                                         |
 
 #### Events
 

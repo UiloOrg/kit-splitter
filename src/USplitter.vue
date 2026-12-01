@@ -69,6 +69,7 @@ const resizeTo = (index: number, startA: number, startB: number, delta: number):
   const first = panels[index];
   const second = panels[index + 1];
   if (!first || !second) return;
+  if (!first.resizable.value || !second.resizable.value) return;
 
   const total = startA + startB;
   const maxA = first.max.value > 0 ? first.max.value : Number.POSITIVE_INFINITY;
@@ -91,6 +92,7 @@ const resizeBy = (index: number, delta: number): void => {
   const first = panels[index];
   const second = panels[index + 1];
   if (!first || !second) return;
+  if (!first.resizable.value || !second.resizable.value) return;
   resizeTo(index, readSize(index), readSize(index + 1), delta);
 };
 

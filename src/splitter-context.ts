@@ -6,6 +6,7 @@ export interface SplitterPanelState {
   sizePx: Ref<number | null>;
   min: ComputedRef<number>;
   max: ComputedRef<number>;
+  resizable: ComputedRef<boolean>;
   element: Ref<HTMLElement | null>;
 }
 

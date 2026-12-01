@@ -17,6 +17,12 @@ export interface USplitterPanelProps {
    */
   max?: number;
   /**
+   * 是否允许通过该面板分割条调整尺寸。
+   * @default true
+   * @en Whether this panel's divider can resize panes.
+   */
+  resizable?: boolean;
+  /**
    * 根元素标签。
    * @default 'div'
    */
@@ -35,6 +41,7 @@ const props = withDefaults(defineProps<USplitterPanelProps>(), {
   size: '',
   min: 0,
   max: 0,
+  resizable: true,
   tag: 'div',
 });
 
@@ -53,14 +60,18 @@ const initial = typeof props.size === 'number' ? Math.max(props.size, props.min)
 const sizePx = ref<number | null>(initial);
 const min = computed(() => props.min);
 const max = computed(() => props.max);
+const resizable = computed(() => props.resizable);
 
-const state: SplitterPanelState = { id, sizePx, min, max, element };
+const state: SplitterPanelState = { id, sizePx, min, max, resizable, element };
 context.register(state);
 onBeforeUnmount(() => context.unregister(id));
 
 const index = computed(() => context.panels.findIndex((panel) => panel.id === id));
 const isLast = computed(() => index.value === context.panels.length - 1);
 const isHorizontal = computed(() => context.direction.value === 'horizontal');
+const canResize = computed(
+  () => props.resizable && Boolean(context.panels[index.value + 1]?.resizable.value ?? true),
+);
 
 const style = computed(() => {
   const basis = sizePx.value !== null ? `${sizePx.value}px` : props.size || null;
@@ -74,7 +85,7 @@ let dragging = false;
 
 const onPointerDown = (event: PointerEvent): void => {
   const current = index.value;
-  if (current < 0) return;
+  if (current < 0 || !canResize.value) return;
   dragging = true;
   dragStart = isHorizontal.value ? event.clientX : event.clientY;
   dragStartA = context.readSize(current);
@@ -106,6 +117,7 @@ const onPointerUp = (event: PointerEvent): void => {
 };
 
 const onKeydown = (event: KeyboardEvent): void => {
+  if (!canResize.value) return;
   const step = event.shiftKey ? 48 : 16;
   const grow = isHorizontal.value ? 'ArrowRight' : 'ArrowDown';
   const shrink = isHorizontal.value ? 'ArrowLeft' : 'ArrowUp';
@@ -131,11 +143,12 @@ const onKeydown = (event: KeyboardEvent): void => {
     <div
       v-if="!isLast"
       class="u-splitter__divider"
-      :class="isHorizontal ? 'is-horizontal' : 'is-vertical'"
+      :class="[isHorizontal ? 'is-horizontal' : 'is-vertical', { 'is-disabled': !canResize }]"
       role="separator"
-      tabindex="0"
+      :tabindex="canResize ? 0 : -1"
       :aria-orientation="isHorizontal ? 'vertical' : 'horizontal'"
       :aria-label="context.label.value || undefined"
+      :aria-disabled="canResize ? undefined : 'true'"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
@@ -204,5 +217,14 @@ const onKeydown = (event: KeyboardEvent): void => {
 .u-splitter__divider:focus-visible {
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
   outline-offset: var(--uilo-focus-ring-offset);
+}
+
+.u-splitter__divider.is-disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.u-splitter__divider.is-disabled::before {
+  opacity: 0.4;
 }
 </style>

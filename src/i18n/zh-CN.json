@@ -1,7 +1,16 @@
 {
   "meta.title": "分割面板",
-  "meta.description": "可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、键盘调整与嵌套。",
-  "examples.BasicDemo": "左右分栏",
+  "meta.description": "可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、面板级禁用、键盘调整与嵌套。",
+  "props.direction": "分割方向。",
+  "props.label": "分割条的可访问名称。",
+  "props.tag": "根元素标签。",
+  "props.size": "初始尺寸：数字按像素，字符串按 CSS 长度。",
+  "props.min": "最小像素尺寸。",
+  "props.max": "最大像素尺寸；0 表示不限制。",
+  "props.resizable": "是否允许通过该面板分割条调整尺寸。",
+  "events.resize": "拖拽或键盘调整后触发，参数为分割条索引与各面板当前像素尺寸。",
+  "slots.default": "分割面板。",
+  "examples.BasicDemo": "左右分栏（含固定面板）",
   "examples.VerticalDemo": "上下分栏",
   "examples.NestedDemo": "嵌套分栏"
 }
