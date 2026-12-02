@@ -38,25 +38,27 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, provide, shallowReactive } from 'vue';
 
 import { SPLITTER_CONTEXT, type SplitterPanelState } from './splitter-context';
 
-const props = withDefaults(defineProps<USplitterProps>(), {
+const rawProps = withDefaults(defineProps<USplitterProps>(), {
   direction: 'horizontal',
   label: '',
   tag: 'div',
 });
-
 const emit = defineEmits<Emits>();
+
+const props = useComponentProps('USplitter', rawProps);
 
 defineOptions({ name: 'USplitter' });
 
 defineSlots<Slots>();
 
 const panels = shallowReactive<SplitterPanelState[]>([]);
-const direction = computed(() => props.direction);
-const label = computed(() => props.label);
+const resolvedDirection = computed(() => props.direction);
+const resolvedLabel = computed(() => props.label);
 
 const readSize = (index: number): number => {
   const element = panels[index]?.element.value;
@@ -97,8 +99,8 @@ const resizeBy = (index: number, delta: number): void => {
 };
 
 provide(SPLITTER_CONTEXT, {
-  direction,
-  label,
+  direction: resolvedDirection,
+  label: resolvedLabel,
   panels,
   register: (panel) => {
     panels.push(panel);
@@ -114,7 +116,7 @@ provide(SPLITTER_CONTEXT, {
 </script>
 
 <template>
-  <component :is="tag" class="u-splitter" :class="`u-splitter--${direction}`">
+  <component :is="tag" class="u-splitter" :class="`u-splitter--${resolvedDirection}`">
     <slot />
   </component>
 </template>

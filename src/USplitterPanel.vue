@@ -31,19 +31,21 @@ export interface USplitterPanelProps {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
 
 import { SPLITTER_CONTEXT, type SplitterPanelState } from './splitter-context';
 
 import type { Slots } from './USplitter.vue';
 
-const props = withDefaults(defineProps<USplitterPanelProps>(), {
+const rawProps = withDefaults(defineProps<USplitterPanelProps>(), {
   size: '',
   min: 0,
   max: 0,
   resizable: true,
   tag: 'div',
 });
+const props = useComponentProps('USplitterPanel', rawProps);
 
 defineOptions({ name: 'USplitterPanel' });
 
@@ -58,11 +60,18 @@ const id = `${Math.random().toString(36).slice(2)}`;
 const element = shallowRef<HTMLElement | null>(null);
 const initial = typeof props.size === 'number' ? Math.max(props.size, props.min) : null;
 const sizePx = ref<number | null>(initial);
-const min = computed(() => props.min);
-const max = computed(() => props.max);
-const resizable = computed(() => props.resizable);
+const resolvedMin = computed(() => props.min);
+const resolvedMax = computed(() => props.max);
+const resolvedResizable = computed(() => props.resizable);
 
-const state: SplitterPanelState = { id, sizePx, min, max, resizable, element };
+const state: SplitterPanelState = {
+  id,
+  sizePx,
+  min: resolvedMin,
+  max: resolvedMax,
+  resizable: resolvedResizable,
+  element,
+};
 context.register(state);
 onBeforeUnmount(() => context.unregister(id));
 
