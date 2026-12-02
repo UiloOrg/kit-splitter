@@ -72,7 +72,7 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 }
 
 .pane--fixed {
-  background: var(--uilo-color-bg-muted);
+  background: var(--uilo-color-bg-subtle);
 }
 </style>
 ```
