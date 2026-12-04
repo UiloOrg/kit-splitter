@@ -29,19 +29,26 @@ import { USplitter } from '@uilo/kit-splitter';
 
 ```vue
 <script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
 import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
+
+const compact = ref(false);
+onMounted(() => {
+  compact.value = window.matchMedia('(width < 640px)').matches;
+});
 </script>
 
 <template>
   <div class="split-demo">
-    <USplitter label="Resize panes">
-      <USplitterPanel :size="160" :min="120">
+    <USplitter :key="compact ? 'compact' : 'wide'" label="Resize panes">
+      <USplitterPanel :size="compact ? 100 : 160" :min="compact ? 60 : 120">
         <div class="pane">Left</div>
       </USplitterPanel>
-      <USplitterPanel :min="160">
+      <USplitterPanel :min="compact ? 60 : 160">
         <div class="pane pane--alt">Right</div>
       </USplitterPanel>
-      <USplitterPanel :size="120" :min="80" :resizable="false">
+      <USplitterPanel :size="compact ? 80 : 120" :min="compact ? 50 : 80" :resizable="false">
         <div class="pane pane--fixed">Fixed</div>
       </USplitterPanel>
     </USplitter>

@@ -177,7 +177,7 @@ const onKeydown = (event: KeyboardEvent): void => {
 
 .u-splitter__divider {
   position: absolute;
-  z-index: var(--uilo-z-base);
+  z-index: 1;
   touch-action: none;
   user-select: none;
 }
