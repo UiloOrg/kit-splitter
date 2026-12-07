@@ -19,8 +19,8 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 .gallery-demo {
   box-sizing: border-box;
   display: flex;
-  width: 180px;
-  height: 110px;
+  width: calc(180 * var(--uilo-unit));
+  height: calc(110 * var(--uilo-unit));
   padding: var(--uilo-space-2);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
