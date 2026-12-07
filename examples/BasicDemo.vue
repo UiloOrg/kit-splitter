@@ -28,9 +28,9 @@ onMounted(() => {
 <style scoped>
 .split-demo {
   display: flex;
-  height: 240px;
+  height: var(--uilo-size-240);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

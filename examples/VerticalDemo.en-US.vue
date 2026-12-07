@@ -18,9 +18,9 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 <style scoped>
 .split-demo {
   display: flex;
-  height: 260px;
+  height: calc(260 * var(--uilo-unit));
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

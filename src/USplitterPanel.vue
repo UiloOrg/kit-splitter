@@ -208,14 +208,14 @@ const onKeydown = (event: KeyboardEvent): void => {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 1px;
+  width: var(--uilo-border-width-hairline);
 }
 
 .u-splitter__divider.is-vertical::before {
   top: 50%;
   right: 0;
   left: 0;
-  height: 1px;
+  height: var(--uilo-border-width-hairline);
 }
 
 .u-splitter__divider:hover::before,
