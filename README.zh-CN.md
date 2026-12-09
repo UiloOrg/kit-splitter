@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # USplitter 分割面板
 
 [English](https://github.com/UiloOrg/kit-splitter/blob/main/README.md) | 简体中文
@@ -58,9 +65,9 @@ onMounted(() => {
 <style scoped>
 .split-demo {
   display: flex;
-  height: 240px;
+  height: var(--uilo-size-240);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -107,9 +114,9 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 <style scoped>
 .split-demo {
   display: flex;
-  height: 260px;
+  height: calc(260 * var(--uilo-unit));
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -159,9 +166,9 @@ import { USplitter, USplitterPanel } from '@uilo/kit-splitter';
 <style scoped>
 .split-demo {
   display: flex;
-  height: 280px;
+  height: var(--uilo-size-280);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

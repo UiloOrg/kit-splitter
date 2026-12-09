@@ -188,6 +188,7 @@ const onKeydown = (event: KeyboardEvent): void => {
   width: var(--uilo-space-2);
   height: 100%;
   cursor: col-resize;
+  touch-action: none;
 }
 
 .u-splitter__divider.is-vertical {
@@ -196,6 +197,19 @@ const onKeydown = (event: KeyboardEvent): void => {
   width: 100%;
   height: var(--uilo-space-2);
   cursor: row-resize;
+  touch-action: none;
+}
+
+@media (pointer: coarse), (width <= 640px) {
+  .u-splitter__divider.is-horizontal {
+    right: calc(var(--uilo-control-height-touch-min) / -2);
+    width: var(--uilo-control-height-touch-min);
+  }
+
+  .u-splitter__divider.is-vertical {
+    bottom: calc(var(--uilo-control-height-touch-min) / -2);
+    height: var(--uilo-control-height-touch-min);
+  }
 }
 
 .u-splitter__divider::before {
@@ -221,11 +235,6 @@ const onKeydown = (event: KeyboardEvent): void => {
 .u-splitter__divider:hover::before,
 .u-splitter__divider:focus-visible::before {
   background: var(--uilo-color-action-primary);
-}
-
-.u-splitter__divider:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-splitter__divider.is-disabled {

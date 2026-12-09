@@ -38,7 +38,7 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useComponentProps } from '@uilo/kit-config';
+import { useComponentProps, useInputMode } from '@uilo/kit-config';
 import { computed, provide, shallowReactive } from 'vue';
 
 import { SPLITTER_CONTEXT, type SplitterPanelState } from './splitter-context';
@@ -57,14 +57,17 @@ defineOptions({ name: 'USplitter' });
 defineSlots<Slots>();
 
 const panels = shallowReactive<SplitterPanelState[]>([]);
-const resolvedDirection = computed(() => props.direction);
+const inputMode = useInputMode();
+const resolvedDirection = computed<SplitterDirection>(() =>
+  props.direction === 'horizontal' && inputMode.value.compactTouch ? 'vertical' : props.direction,
+);
 const resolvedLabel = computed(() => props.label);
 
 const readSize = (index: number): number => {
   const element = panels[index]?.element.value;
   if (!element) return 0;
   const rect = element.getBoundingClientRect();
-  return props.direction === 'horizontal' ? rect.width : rect.height;
+  return resolvedDirection.value === 'horizontal' ? rect.width : rect.height;
 };
 
 const resizeTo = (index: number, startA: number, startB: number, delta: number): void => {
