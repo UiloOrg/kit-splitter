@@ -16,7 +16,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
-- 文档：[uilo.dev/zh-CN/components/splitter](https://uilo.dev/zh-CN/components/splitter)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/splitter](https://uiloorg.github.io/kit/zh-CN/components/splitter)
 
 ## 安装
 

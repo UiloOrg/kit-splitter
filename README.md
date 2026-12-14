@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-splitter/blob/main/READM
 
 Resizable split layout: horizontal or vertical panes with initial size, min/max limits, keyboard adjustment and nesting.
 
-- Category：Layout
-- Since：0.1.0
-- Repository：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
-- Documentation：[uilo.dev/components/splitter](https://uilo.dev/components/splitter)
+- Category: Layout
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
+- Documentation: [uiloorg.github.io/kit/components/splitter](https://uiloorg.github.io/kit/components/splitter)
 
 ## Install
 
