@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
 
 import { USplitter, USplitterPanel } from '../src';
@@ -18,6 +18,12 @@ const mountSplitter = (props: Record<string, unknown> = {}) =>
       default: () => [panel({ size: 200, min: 120 }, 'A'), panel({ min: 100 }, 'B')],
     },
   });
+
+const firePointer = (divider: HTMLElement, type: string, clientX: number): void => {
+  divider.dispatchEvent(
+    new PointerEvent(type, { clientX, clientY: 0, pointerId: 1, bubbles: true }),
+  );
+};
 
 describe('USplitter', () => {
   it('渲染面板与分割条，并提供可访问名称', async () => {
@@ -73,15 +79,10 @@ describe('USplitter', () => {
     const wrapper = mountSplitter();
     await nextTick();
     const divider = wrapper.find('.u-splitter__divider').element as HTMLElement;
-    const fire = (type: string, clientX: number): void => {
-      divider.dispatchEvent(
-        new PointerEvent(type, { clientX, clientY: 0, pointerId: 1, bubbles: true }),
-      );
-    };
 
-    fire('pointerdown', 200);
-    fire('pointermove', 240);
-    fire('pointerup', 240);
+    firePointer(divider, 'pointerdown', 200);
+    firePointer(divider, 'pointermove', 240);
+    firePointer(divider, 'pointerup', 240);
     await nextTick();
 
     expect(wrapper.findAll('.u-splitter__panel')[0]!.attributes('style')).toContain(
@@ -90,6 +91,53 @@ describe('USplitter', () => {
     expect(wrapper.findAll('.u-splitter__panel')[1]!.attributes('style')).toContain(
       'flex: 0 0 360px',
     );
+    wrapper.unmount();
+  });
+
+  it('面板脱离 USplitter 使用时抛出错误', () => {
+    expect(() => mount(USplitterPanel, { props: { size: 100 } })).toThrow(
+      'USplitterPanel must be used inside USplitter',
+    );
+  });
+
+  it('指针捕获抛错时忽略异常并继续拖拽', async () => {
+    const wrapper = mountSplitter();
+    await nextTick();
+    const divider = wrapper.find('.u-splitter__divider').element as HTMLElement;
+    const setPointerCapture = vi.fn(() => {
+      throw new Error('capture unavailable');
+    });
+    const releasePointerCapture = vi.fn(() => {
+      throw new Error('capture unavailable');
+    });
+    Object.defineProperty(divider, 'setPointerCapture', {
+      value: setPointerCapture,
+      configurable: true,
+    });
+    Object.defineProperty(divider, 'releasePointerCapture', {
+      value: releasePointerCapture,
+      configurable: true,
+    });
+    firePointer(divider, 'pointerdown', 200);
+    firePointer(divider, 'pointermove', 230);
+    firePointer(divider, 'pointerup', 230);
+    await nextTick();
+    expect(setPointerCapture).toHaveBeenCalledWith(1);
+    expect(releasePointerCapture).toHaveBeenCalledWith(1);
+    expect(wrapper.findAll('.u-splitter__panel')[0]!.attributes('style')).toContain(
+      'flex: 0 0 230px',
+    );
+    wrapper.unmount();
+  });
+
+  it('Home 与 End 键将面板调整到最小与最大边界', async () => {
+    const wrapper = mountSplitter();
+    await nextTick();
+    const divider = wrapper.find('.u-splitter__divider');
+    await divider.trigger('keydown', { key: 'Home' });
+    expect(wrapper.emitted('resize')?.at(-1)?.[1]).toEqual([120, 480]);
+    await divider.trigger('keydown', { key: 'End' });
+    expect(wrapper.emitted('resize')?.at(-1)?.[1]).toEqual([500, 100]);
     wrapper.unmount();
   });
 
