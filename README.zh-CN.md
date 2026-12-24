@@ -12,7 +12,6 @@
 可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、面板级禁用、键盘调整与嵌套。
 
 - 分类：布局
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-splitter](https://github.com/UiloOrg/kit-splitter)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/splitter](https://uiloorg.github.io/kit/zh-CN/components/splitter)
 
