@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-splitter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Resizable split panel for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
